@@ -6,9 +6,11 @@
                              [--twist "..."] [--seconds 60] [--run-id my-run-001]
   python3 tools/z3d.py status --run-id my-run-001
 
-'start' charges one video run (50 credits by default) from your Infoxchange balance and saves the private recipe to
-runs/<run-id>/recipe.json. Running 'start' again with the same run id and the same idea is FREE (for 7 days), so a
-crash or a retry never charges twice. The recipe is licensed to you for that one video: do not share it.
+Pricing is a DAY PASS: the first video you start on a calendar day (Lagos time, WAT) charges 300 credits once from your
+Infoxchange balance. Every other video you start the same day is free (you pay your own Higgsfield and ElevenLabs
+costs). The next day charges again on your first video. 'start' saves the private recipe to runs/<run-id>/recipe.json.
+Running 'start' again with the same run id and the same idea is always FREE (for 7 days), so a crash or a retry never
+charges twice. The recipe is licensed to you for your own videos: do not share it.
 """
 from __future__ import annotations
 import argparse
@@ -74,10 +76,15 @@ def main(argv=None) -> int:
     if a.cmd == "check":
         st, j = call(cfg, "/v1/key/check", {})
         if j.get("ok"):
-            print(f"✅ Skill key OK (…{j['last4']}). Balance: {j['balance']} credits. One video = {j['credits_per_run']} credits "
-                  f"→ you can make {j['videos_affordable']} video(s).")
-            if not j.get("enough_credits"):
-                print(f"   Not enough credits for a video yet. Top up: {j['topup_url']}")
+            price = j.get("day_pass_credits", j.get("credits_per_run", 300))
+            dp = j.get("day_pass") or {}
+            print(f"✅ Skill key OK (…{j['last4']}). Balance: {j['balance']} credits.")
+            if dp.get("active"):
+                print(f"   Day pass ACTIVE until {dp.get('ends_text', 'midnight WAT')}: make as many videos as you like today, no extra credits.")
+            elif j.get("enough_credits"):
+                print(f"   No day pass yet today. Your first video today charges {price} credits (unlimited videos until midnight WAT).")
+            else:
+                print(f"   Not enough credits for today's day pass ({price}). Top up: {j['topup_url']}")
         say(st, j)
         return 0 if j.get("ok") else 1
     if a.cmd == "status":
@@ -102,10 +109,15 @@ def main(argv=None) -> int:
         out.chmod(0o600)
     except OSError:
         pass
-    if j.get("charged"):
-        print(f"✅ Run started: {run_id}. Charged {j['credits_charged']} credits. Balance now {j['balance']}.")
-    else:
+    dp = j.get("day_pass") or {}
+    until = dp.get("ends_text", "midnight WAT")
+    if j.get("replay"):
         print(f"✅ Run {run_id} recipe fetched again (no charge).")
+    elif j.get("charged"):
+        print(f"✅ Run started: {run_id}. Day pass bought: charged {j['credits_charged']} credits. "
+              f"Unlimited videos until {until}. Balance now {j['balance']}.")
+    else:
+        print(f"✅ Run started: {run_id}. Covered by today's day pass (no charge, active until {until}). Balance {j['balance']}.")
     print(f"   Recipe saved to {out} (private - do not share). Free re-fetch until "
           f"{time.strftime('%Y-%m-%d %H:%M', time.localtime(j['free_refetch_until']))}.")
     return 0

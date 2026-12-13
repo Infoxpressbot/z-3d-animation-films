@@ -21,9 +21,11 @@ own provider keys. Read `config.env` for keys; never print, log or commit any ke
 
 ## 0. Check the setup (free)
 Run `python3 tools/z3d.py check`.
-- Key missing or invalid: tell the user to sign in at https://infoxchangebot.com, copy their skill key from
-  https://infoxchangebot.com/z3d-skill/ and paste it into `config.env` as `INFOXCHANGE_SKILL_KEY`.
-- Not enough credits: show the top-up link it prints (https://infoxchangebot.com/?buy=credits) and stop.
+- Key missing or invalid: tell the user to log in at https://infoxchangebot.com, open **Content Mastermind**, copy the
+  "Z 3D Animation Films skill key" shown at the top, and paste it into `config.env` as `INFOXCHANGE_SKILL_KEY`
+  (the same key is also on https://infoxchangebot.com/z3d-skill/).
+- Not enough credits for today's day pass (300): show the top-up link it prints (https://infoxchangebot.com/?buy=credits) and stop.
+- If it says the day pass is already active, today's videos cost no extra credits.
 - Also confirm `ELEVENLABS_API_KEY` and the Higgsfield key (or the Higgsfield connector in the agent app) exist.
   If `./setup` was never run, run it.
 
@@ -32,8 +34,10 @@ Run `python3 tools/z3d.py check`.
 - The watermark/brand name: use `WATERMARK_NAME` from config.env, or ask. Never make one up.
 - Optional: their plot twist, and a target length.
 
-## 2. Start the paid run (1 video = 1 run)
-Tell the user one video costs one run from their Infoxchange balance (50 credits unless the check says otherwise), then:
+## 2. Start the run (day pass: 300 credits = unlimited videos for the whole day)
+Tell the user: the first video of the day (Lagos time) charges one 300-credit day pass from their Infoxchange balance
+(unless `check` shows a different price); every other video started that day is free; the next day charges again on the
+first video. They also pay their own Higgsfield and ElevenLabs costs. Then:
 
 ```
 python3 tools/z3d.py start --idea "<idea>" --watermark "<brand>" [--twist "<twist>"] [--seconds 60] [--run-id <id>]
@@ -43,6 +47,7 @@ python3 tools/z3d.py start --idea "<idea>" --watermark "<brand>" [--twist "<twis
   `--run-id`: it charges once only.
 - Network error or crash: run the same command with the same `--run-id` again. A run id is never charged twice and
   re-fetching its recipe is free for 7 days (script edits and shot redos inside the run cost nothing extra).
+- A new video the same day uses a NEW `--run-id` (the tool makes one for you) and costs no credits while the day pass is active.
 
 ## 3. Follow the recipe
 Open `runs/<run-id>/recipe.json`. Follow `instructions_md` step by step, using its `voice`, `video`, `mix` and

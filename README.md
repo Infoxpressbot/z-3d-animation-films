@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://infoxchangebot.com/z3d-skill/"><b>Get your skill key</b></a> ·
+  <a href="https://infoxchangebot.com"><b>Get your skill key (Content Mastermind)</b></a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#pricing">Pricing</a> ·
   <a href="#questions">Questions</a>
@@ -71,6 +71,7 @@ Most AI shorts throw in a random explosion and call it a twist. This skill gives
 | 💬 **Captions** | Bold, word-by-word, timed to the voice |
 | 🏷️ **Your watermark** | Your brand name placed in the scene, spelled exactly as you typed it |
 | ✅ **Quality gate** | Automatic checks for length, loudness, frozen or stuttering frames, caption timing and voice clarity, plus a checklist your agent must tick before delivery |
+| ♾️ **Unlimited videos per day** | 300 credits = unlimited videos for the whole day (you pay your own AI costs) |
 | 🔁 **Free retries** | Crashed or need edits? Same run, no extra charge, for 7 days |
 
 ## How it works
@@ -78,7 +79,7 @@ Most AI shorts throw in a random explosion and call it a twist. This skill gives
 ```
  You type an idea  ─▶  Your agent checks your skill key (free)
                    ─▶  Script + shot plan shown to you for a yes
-                   ─▶  1 video run is charged on infoxchangebot.com
+                   ─▶  First video of the day starts your 300-credit day pass (more videos that day are free)
                    ─▶  Shots, voice, sound effects and captions made on YOUR accounts
                    ─▶  Mixed, assembled and quality-checked
                    ─▶  Finished MP4 delivered to you
@@ -108,8 +109,9 @@ Higgsfield and ElevenLabs usage is billed by them, on your own accounts.
    ./setup
    ```
    On Windows, run it from Git Bash or WSL.
-3. **Get your skill key:** sign in at [infoxchangebot.com](https://infoxchangebot.com), then open
-   **[infoxchangebot.com/z3d-skill](https://infoxchangebot.com/z3d-skill/)** and press **Copy key**.
+3. **Get your skill key:** log in at [infoxchangebot.com](https://infoxchangebot.com), open **Content Mastermind**, and press
+   **Copy key** on the **"Z 3D Animation Films skill key"** card at the top. (The same key is also on the
+   [key page](https://infoxchangebot.com/z3d-skill/).)
 4. **Fill in `config.env`** (setup created it for you):
    ```env
    INFOXCHANGE_SKILL_KEY=your skill key
@@ -135,21 +137,26 @@ It will show you the script and shot plan, ask for your go-ahead, then make, che
 
 ## Pricing
 
-- **50 credits per video** from your Infoxchange balance. The exact price is always shown by `python3 tools/z3d.py check`.
-- Top up any time at **[infoxchangebot.com/?buy=credits](https://infoxchangebot.com/?buy=credits)**.
-- **Charged once per video.** If your agent crashes, loses the network, or you want script or shot changes, it re-uses the same run for free for 7 days.
-- **Refunded automatically** if our server can't send the recipe after charging.
-- Out of credits? Your agent tells you and shows the top-up link. Nothing else is spent.
+**300 credits = unlimited videos for the whole day** (you pay your own AI costs).
+
+- **Day pass: 300 credits** from your Infoxchange balance. The **first video you start each day** (Lagos time, WAT) starts your day pass. Every other video you start **that same day is free**, until midnight WAT.
+- The next day, your first video starts a new day pass. If you don't make a video, you pay nothing.
+- Top up any time at **[infoxchangebot.com/?buy=credits](https://infoxchangebot.com/?buy=credits)**. Out of credits? Your agent tells you and shows the top-up link. Nothing else is spent.
+- **Charged once per day.** If your agent crashes, loses the network, or you want script or shot changes, it re-uses the same run for free for 7 days.
+- **Refunded automatically** if our server can't send the recipe right after charging your day pass.
 - Your Higgsfield and ElevenLabs usage is paid to them directly, on your own accounts.
+- The exact price is always shown by `python3 tools/z3d.py check`, which also tells you when your day pass is active.
 
 ## Your skill key
 
-At [infoxchangebot.com/z3d-skill](https://infoxchangebot.com/z3d-skill/) you can:
+Log in at [infoxchangebot.com](https://infoxchangebot.com) and open **Content Mastermind**. The **Z 3D Animation Films skill key** card at the top lets you:
 
 - see and copy your key,
-- see your balance and how many videos it covers,
-- make a new key if the old one leaked (the old one stops working straight away),
-- see your recent video runs.
+- see whether your day pass is active until midnight WAT,
+- get the skill on GitHub (this repo) and top up credits,
+- make a new key if the old one leaked (the old one stops working straight away).
+
+Content Mastermind itself still works as before (50 credits per production kit). The skill key is separate. You can also open the key page directly at [infoxchangebot.com/z3d-skill](https://infoxchangebot.com/z3d-skill/).
 
 ## Questions
 
@@ -169,7 +176,13 @@ The quality gate catches frozen or stuttering frames, clips stretched too far, l
 No, on purpose. These shorts use sound effects only, which is what keeps viewers hooked in this style.
 
 **Can I share my skill key?**
-Please don't. It's tied to your Infoxchange balance. If it leaks, make a new one on the key page.
+Please don't. It's tied to your Infoxchange balance. If it leaks, make a new one from the key card in Content Mastermind.
+
+**How much does it cost?**
+300 credits = unlimited videos for the whole day (you pay your own AI costs). Your first video of the day starts the day pass; every other video that day is free. See [Pricing](#pricing).
+
+**Do I pay again for every video?**
+No. One day pass covers every video you start that day, until midnight WAT.
 
 **Which languages?**
 The voice and captions work best in English today.
