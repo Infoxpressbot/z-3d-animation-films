@@ -1,0 +1,70 @@
+{
+ "dur": 46.2,
+ "duck_db": 9,
+ "eq_dip_db": 6,
+ "bus_db": -9,
+ "min_margin_db": 10,
+ "cut_whoosh": "whoosh",
+ "cut_riser": "riser",
+ "beds": [
+  [
+   "battlefield_amb",
+   0,
+   46.2,
+   -30,
+   "battlefield wind + distant guns",
+   0.6
+  ],
+  [
+   "engine_idle",
+   0,
+   20.5,
+   -27,
+   "tank engine idle",
+   0.4
+  ]
+ ],
+ "cuts": [
+  1.8,
+  3.6,
+  5.5,
+  7.4,
+  9.3
+ ],
+ "events": [
+  [
+   "bass_impact",
+   0,
+   -12,
+   {
+    "label": "HOOK hit at 0.00s"
+   }
+  ],
+  [
+   "explosion",
+   9.3,
+   -11,
+   {
+    "label": "shell hits the turret",
+    "maxlen": 3
+   }
+  ],
+  [
+   "debris",
+   9.5,
+   -16,
+   {
+    "label": "debris tail",
+    "fade_out": 0.8
+   }
+  ],
+  [
+   "metal_creak",
+   12.1,
+   -20,
+   {
+    "label": "hull groans"
+   }
+  ]
+ ]
+}

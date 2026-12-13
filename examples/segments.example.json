@@ -1,0 +1,51 @@
+{
+ "end": 46.2,
+ "segments": [
+  {
+   "file": "c1.mp4",
+   "in": 0,
+   "out": 1.8,
+   "start": 0,
+   "end": 1.8,
+   "fx": {
+    "shake": {
+     "amp": 40,
+     "t0": 0.2,
+     "decay": 1.5,
+     "dur": 1
+    }
+   }
+  },
+  {
+   "file": "c1.mp4",
+   "in": 1.8,
+   "out": 3.6,
+   "start": 1.8,
+   "end": 3.65,
+   "fx": {
+    "watermark": true
+   }
+  },
+  {
+   "file": "c2.mp4",
+   "in": 0,
+   "out": 2,
+   "start": 3.65,
+   "end": 5.6,
+   "fx": {
+    "crop": "540:960:90:300",
+    "sharpen": true
+   }
+  },
+  {
+   "file": "c6.mp4",
+   "in": 6,
+   "out": 8.5,
+   "start": 43,
+   "end": 45.5,
+   "fx": {
+    "hold_to_end": true
+   }
+  }
+ ]
+}

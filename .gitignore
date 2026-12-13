@@ -1,0 +1,9 @@
+config.env
+runs/
+.venv/
+__pycache__/
+*.pyc
+*_qc/
+*.mp4
+!assets/**/*.mp4
+.DS_Store

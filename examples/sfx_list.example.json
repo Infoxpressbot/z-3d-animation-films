@@ -1,0 +1,27 @@
+[
+ {
+  "key": "bass_impact",
+  "prompt": "deep cinematic bass impact, sub drop, short",
+  "seconds": 2
+ },
+ {
+  "key": "whoosh",
+  "prompt": "hard fast cinematic whoosh transition",
+  "seconds": 1
+ },
+ {
+  "key": "riser",
+  "prompt": "short tense cinematic riser into a hit",
+  "seconds": 1.5
+ },
+ {
+  "key": "explosion",
+  "prompt": "huge close explosion with metal debris and fire roar",
+  "seconds": 4
+ },
+ {
+  "key": "battlefield_amb",
+  "prompt": "battlefield ambience, wind, distant gunfire, no music",
+  "seconds": 20
+ }
+]

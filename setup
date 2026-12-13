@@ -1,0 +1,28 @@
+#!/usr/bin/env bash
+# One-command setup: checks Python + ffmpeg, installs the Python packages, creates config.env.
+set -e
+cd "$(dirname "$0")"
+echo "== Z 3D Animation Films setup =="
+PY=$(command -v python3 || command -v python || true)
+if [ -z "$PY" ]; then echo "Python 3 is missing. Install it from https://www.python.org/downloads/ and run ./setup again."; exit 1; fi
+"$PY" -c 'import sys; assert sys.version_info >= (3, 9), "Python 3.9+ needed"' || { echo "Please install Python 3.9 or newer."; exit 1; }
+if ! command -v ffmpeg >/dev/null 2>&1; then
+  echo "ffmpeg is missing - trying to install it..."
+  if command -v brew >/dev/null 2>&1; then brew install ffmpeg
+  elif command -v apt-get >/dev/null 2>&1; then sudo apt-get update && sudo apt-get install -y ffmpeg
+  elif command -v dnf >/dev/null 2>&1; then sudo dnf install -y ffmpeg
+  elif command -v winget >/dev/null 2>&1; then winget install --id Gyan.FFmpeg -e
+  else echo "Please install ffmpeg yourself (https://ffmpeg.org/download.html) and run ./setup again."; exit 1; fi
+fi
+echo "ffmpeg: $(ffmpeg -version | head -1)"
+if [ ! -d .venv ]; then "$PY" -m venv .venv; fi
+if [ -x .venv/bin/python ]; then VPY=.venv/bin/python; else VPY=.venv/Scripts/python.exe; fi
+"$VPY" -m pip install --upgrade pip >/dev/null
+"$VPY" -m pip install -r requirements.txt
+if [ ! -f config.env ]; then cp config.example.env config.env; chmod 600 config.env 2>/dev/null || true; echo "Created config.env - open it and paste your keys."; fi
+chmod +x tools/*.py 2>/dev/null || true
+echo
+echo "Done. Next:"
+echo "  1) Open config.env and paste your keys + watermark name"
+echo "  2) Check it:  $VPY tools/z3d.py check"
+echo "  3) Open this folder in your AI agent app and type your video idea."

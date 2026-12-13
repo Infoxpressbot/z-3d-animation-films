@@ -1,0 +1,26 @@
+Z 3D Animation Films - Licence
+Copyright (c) 2026 Infoxchange (infoxchangebot.com). All rights reserved.
+
+1. The shell (this repository).
+   You may download, install and use the files in this repository to make videos for yourself or your own clients,
+   and you may change them for your own use. You may not sell, sublicense or republish this repository or a modified
+   copy of it as your own product, and you may not remove or bypass the Infoxchange licence check.
+
+2. The recipe and the server (not in this repository).
+   The production recipe sent by the Infoxchange server for each paid run (script rules, prompt templates, twist,
+   pacing and shot-plan rules) and the server software are proprietary to Infoxchange. Each recipe is licensed for
+   one video run on the account that paid for it. You may not copy, store for reuse, share, publish or resell a recipe,
+   or share your skill key.
+
+3. Your videos.
+   Videos you make with the skill are yours, subject to the terms of the AI providers you use (Higgsfield, ElevenLabs
+   and your agent app). You are responsible for what you publish.
+
+4. Third-party parts.
+   The Montserrat font in fonts/ is licensed under the SIL Open Font License 1.1 (see fonts/OFL.txt).
+
+5. No warranty.
+   The software is provided "as is", without warranty of any kind. Infoxchange is not liable for provider charges,
+   lost credits on third-party services, or any damages arising from use of the software.
+
+Credits charged by Infoxchange follow the run rules in README.md and the refund policy at https://infoxchangebot.com/refund.
