@@ -19,6 +19,23 @@
 
 ---
 
+## ▶ Watch a video made with this skill
+
+<p align="center">
+  <video src="https://infoxchangebot.com/z3d-skill/demo.mp4" poster="https://infoxchangebot.com/z3d-skill/poster.jpg" controls muted playsinline width="320">
+    <a href="https://infoxchangebot.com/z3d-skill/watch"><img src="assets/demo_poster.jpg" alt="Play the demo video: a 3D explainer short made from one typed idea" width="320"></a>
+  </video>
+</p>
+
+<p align="center">
+  <a href="https://infoxchangebot.com/z3d-skill/watch"><b>▶ Play it in your browser (38 s)</b></a> ·
+  <a href="assets/demo.mp4">Download the mp4</a>
+</p>
+
+<p align="center"><i>💡 Think of an idea… get a video like this.</i></p>
+
+---
+
 ## What it does
 
 You type one line, like:
