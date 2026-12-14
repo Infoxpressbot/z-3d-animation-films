@@ -21,9 +21,8 @@ own provider keys. Read `config.env` for keys; never print, log or commit any ke
 
 ## 0. Check the setup (free)
 Run `python3 tools/z3d.py check`.
-- Key missing or invalid: tell the user to log in at https://infoxchangebot.com, open **Content Mastermind**, copy the
-  "Z 3D Animation Films skill key" shown at the top, and paste it into `config.env` as `INFOXCHANGE_SKILL_KEY`
-  (the same key is also on https://infoxchangebot.com/z3d-skill/).
+- Key missing or invalid: tell the user to sign in at https://infoxchangebot.com/z3d-skill/, copy their
+  "Z 3D Animation Films skill key", and paste it into `config.env` as `INFOXCHANGE_SKILL_KEY`.
 - Not enough credits for today's day pass (300): show the top-up link it prints (https://infoxchangebot.com/?buy=credits) and stop.
 - If it says the day pass is already active, today's videos cost no extra credits.
 - Also confirm `ELEVENLABS_API_KEY` and the Higgsfield key (or the Higgsfield connector in the agent app) exist.

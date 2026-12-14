@@ -11,7 +11,7 @@
 </p>
 
 <p align="center">
-  <a href="https://infoxchangebot.com"><b>Get your skill key (Content Mastermind)</b></a> ·
+  <a href="https://infoxchangebot.com/z3d-skill/"><b>Get your skill key</b></a> ·
   <a href="#how-it-works">How it works</a> ·
   <a href="#pricing">Pricing</a> ·
   <a href="#questions">Questions</a>
@@ -127,9 +127,8 @@ Higgsfield and ElevenLabs usage is billed by them, on your own accounts.
    ./setup
    ```
    On Windows, run it from Git Bash or WSL.
-3. **Get your skill key:** log in at [infoxchangebot.com](https://infoxchangebot.com), open **Content Mastermind**, and press
-   **Copy key** on the **"Z 3D Animation Films skill key"** card at the top. (The same key is also on the
-   [key page](https://infoxchangebot.com/z3d-skill/).)
+3. **Get your skill key:** sign in at [infoxchangebot.com/z3d-skill](https://infoxchangebot.com/z3d-skill/) and press
+   **Copy key** next to your **"Z 3D Animation Films skill key"**.
 4. **Fill in `config.env`** (setup created it for you):
    ```env
    INFOXCHANGE_SKILL_KEY=your skill key
@@ -167,14 +166,12 @@ It will show you the script and shot plan, ask for your go-ahead, then make, che
 
 ## Your skill key
 
-Log in at [infoxchangebot.com](https://infoxchangebot.com) and open **Content Mastermind**. The **Z 3D Animation Films skill key** card at the top lets you:
+Sign in at [infoxchangebot.com/z3d-skill](https://infoxchangebot.com/z3d-skill/). Your skill key page lets you:
 
 - see and copy your key,
 - see whether your day pass is active until midnight WAT,
 - get the skill on GitHub (this repo) and top up credits,
 - make a new key if the old one leaked (the old one stops working straight away).
-
-Content Mastermind itself still works as before (50 credits per production kit). The skill key is separate. You can also open the key page directly at [infoxchangebot.com/z3d-skill](https://infoxchangebot.com/z3d-skill/).
 
 ## Questions
 
@@ -194,7 +191,7 @@ The quality gate catches frozen or stuttering frames, clips stretched too far, l
 No, on purpose. These shorts use sound effects only, which is what keeps viewers hooked in this style.
 
 **Can I share my skill key?**
-Please don't. It's tied to your Infoxchange balance. If it leaks, make a new one from the key card in Content Mastermind.
+Please don't. It's tied to your Infoxchange balance. If it leaks, make a new one on your skill key page at [infoxchangebot.com/z3d-skill](https://infoxchangebot.com/z3d-skill/).
 
 **How much does it cost?**
 300 credits = unlimited videos for the whole day (you pay your own AI costs). Your first video of the day starts the day pass; every other video that day is free. See [Pricing](#pricing).
