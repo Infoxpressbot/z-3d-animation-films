@@ -22,9 +22,7 @@
 ## ▶ Watch a video made with this skill
 
 <p align="center">
-  <video src="https://infoxchangebot.com/z3d-skill/demo.mp4" poster="https://infoxchangebot.com/z3d-skill/poster.jpg" controls muted playsinline width="320">
-    <a href="https://infoxchangebot.com/z3d-skill/watch"><img src="assets/demo_poster.jpg" alt="Play the demo video: a 3D explainer short made from one typed idea" width="320"></a>
-  </video>
+  <a href="https://infoxchangebot.com/z3d-skill/watch"><img src="assets/demo_poster.jpg" alt="Play the demo video: a 3D explainer short made from one typed idea" width="320"></a>
 </p>
 
 <p align="center">
@@ -33,6 +31,9 @@
 </p>
 
 <p align="center"><i>💡 Think of an idea… get a video like this.</i></p>
+
+<!-- Inline player: GitHub only shows this when it allows the tag; the poster link above always works. -->
+<video src="https://infoxchangebot.com/z3d-skill/demo.mp4" poster="https://infoxchangebot.com/z3d-skill/poster.jpg" controls muted playsinline width="320"></video>
 
 ---
 
